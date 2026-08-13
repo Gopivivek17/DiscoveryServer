@@ -1,0 +1,17 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: discovery-server
+
+# A standalone Eureka server does not register with itself, nor does it need to
+# fetch the registry from anywhere — it IS the registry.
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Disable self-preservation in development so services that stop are removed
+    # from the dashboard quickly instead of lingering.
+    enable-self-preservation: false
